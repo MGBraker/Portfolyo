@@ -55,7 +55,7 @@ export default function App() {
   const t = CONTENT[lang]
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#07090f] dark:text-slate-100 transition-colors duration-300">
+    <div className="min-h-screen w-full overflow-x-clip bg-slate-50 text-slate-900 dark:bg-[#07090f] dark:text-slate-100 transition-colors duration-300">
       <Navbar
         lang={lang}
         setLang={setLang}

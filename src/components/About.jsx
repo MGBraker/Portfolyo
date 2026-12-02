@@ -24,13 +24,13 @@ export default function About({ t }) {
 
         {/* Narrative + Quick Profile Facts */}
         <div className="mt-10 grid lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 space-y-4 text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+          <div className="lg:col-span-7 min-w-0 space-y-4 text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
             {about.paragraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl p-6 bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="lg:col-span-5 min-w-0 rounded-2xl p-5 sm:p-6 bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800 shadow-sm">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-4">
               {about.quickFactsTitle}
             </h3>

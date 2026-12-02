@@ -8,9 +8,25 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t }) {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
+    const onResize = () => {
+      if (window.innerWidth >= 768) setMenuOpen(false)
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('resize', onResize, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onResize)
+    }
   }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
 
   const navItems = [
     { href: '#about', label: t.nav.about },
@@ -22,17 +38,18 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t }) {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 max-w-full transition-all duration-300 ${
         scrolled
           ? 'bg-white/80 dark:bg-[#07090f]/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm dark:shadow-cyan-950/10'
           : 'bg-transparent'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
         {/* Brand Monogram */}
         <a
           href="#top"
-          className="group flex items-center gap-2.5 focus:outline-none"
+          onClick={() => setMenuOpen(false)}
+          className="group flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-xl"
           aria-label={PROFILE.name}
         >
           <span className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-900 border border-slate-700/80 dark:border-cyan-500/40 flex items-center justify-center font-mono text-sm font-bold text-cyan-400 shadow-sm group-hover:border-cyan-400 group-hover:shadow-cyan-500/20 transition-all">
@@ -57,7 +74,7 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t }) {
         </nav>
 
         {/* Controls: Language + Theme + Mobile Menu */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           {/* Language Switcher */}
           <div
             className="flex items-center p-0.5 rounded-lg bg-slate-200/80 dark:bg-slate-800/90 border border-slate-300/60 dark:border-slate-700/70 font-mono text-xs"
@@ -67,6 +84,7 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t }) {
             <button
               type="button"
               onClick={() => setLang('tr')}
+              aria-pressed={lang === 'tr'}
               className={`px-2 py-1 rounded-md font-semibold transition-all cursor-pointer ${
                 lang === 'tr'
                   ? 'bg-white dark:bg-cyan-500 text-slate-900 dark:text-slate-950 shadow-xs'
@@ -78,6 +96,7 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t }) {
             <button
               type="button"
               onClick={() => setLang('en')}
+              aria-pressed={lang === 'en'}
               className={`px-2 py-1 rounded-md font-semibold transition-all cursor-pointer ${
                 lang === 'en'
                   ? 'bg-white dark:bg-cyan-500 text-slate-900 dark:text-slate-950 shadow-xs'
@@ -103,6 +122,8 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t }) {
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-menu"
             className="md:hidden w-9 h-9 rounded-lg flex items-center justify-center bg-slate-200/70 dark:bg-slate-800/80 border border-slate-300/60 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 cursor-pointer"
             aria-label="Toggle menu"
           >
@@ -113,7 +134,11 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t }) {
 
       {/* Mobile Dropdown */}
       {menuOpen && (
-        <div className="md:hidden bg-white/95 dark:bg-[#0b101d]/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 px-4 py-3 space-y-1">
+        <nav
+          id="mobile-nav-menu"
+          aria-label="Mobile navigation"
+          className="md:hidden bg-white/95 dark:bg-[#0b101d]/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 px-4 py-3 space-y-1"
+        >
           {navItems.map((item) => (
             <a
               key={item.href}
@@ -124,7 +149,7 @@ export default function Navbar({ lang, setLang, theme, toggleTheme, t }) {
               {item.label}
             </a>
           ))}
-        </div>
+        </nav>
       )}
     </header>
   )

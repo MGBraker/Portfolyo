@@ -34,7 +34,7 @@ export default function Skills({ t }) {
             return (
               <div
                 key={category.id}
-                className="group p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all shadow-xs"
+                className="group min-w-0 p-5 sm:p-7 rounded-2xl bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all shadow-xs"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3.5">

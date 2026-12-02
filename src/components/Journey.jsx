@@ -20,7 +20,7 @@ export default function Journey({ t }) {
 
         <div className="mt-12 grid lg:grid-cols-2 gap-8">
           {/* Education Column */}
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2.5 mb-5">
               <div className="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
                 <GraduationCap className="w-5 h-5" />
@@ -55,7 +55,7 @@ export default function Journey({ t }) {
           </div>
 
           {/* Sectoral Events Column */}
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2.5 mb-5">
               <div className="w-9 h-9 rounded-lg bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
                 <Sparkles className="w-5 h-5" />

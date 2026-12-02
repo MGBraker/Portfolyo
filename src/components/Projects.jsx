@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { PROFILE } from '../data/portfolioData'
+import { getSafeExternalUrl } from '../utils/safeUrl'
 
 function ProjectArtwork({ id, className = 'h-48 sm:h-52' }) {
   if (id === 'comolokko-ai') {
@@ -209,16 +210,23 @@ function ProjectArtwork({ id, className = 'h-48 sm:h-52' }) {
 
 export default function Projects({ t }) {
   const { projects } = t
-  const [selected, setSelected] = useState(null)
+  const [selectedId, setSelectedId] = useState(null)
+  const selected = projects.items.find((item) => item.id === selectedId) || null
+  const githubProfileUrl = getSafeExternalUrl(PROFILE.links.github)
 
   useEffect(() => {
-    if (!selected) return
+    if (!selectedId) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setSelected(null)
+      if (e.key === 'Escape') setSelectedId(null)
     }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [selected])
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [selectedId])
 
   return (
     <section id="projects" className="py-20 sm:py-24 scroll-mt-16">
@@ -237,10 +245,12 @@ export default function Projects({ t }) {
 
         {/* Project Cards Grid */}
         <div className="mt-12 grid md:grid-cols-2 gap-7">
-          {projects.items.map((project) => (
+          {projects.items.map((project) => {
+            const safeRepoUrl = getSafeExternalUrl(project.repoUrl)
+            return (
             <article
               key={project.id}
-              className={`group rounded-2xl overflow-hidden bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all hover:-translate-y-1 shadow-sm ${
+              className={`group min-w-0 rounded-2xl overflow-hidden bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all hover:-translate-y-1 shadow-sm ${
                 project.featured
                   ? 'md:col-span-2 grid md:grid-cols-12'
                   : 'flex flex-col'
@@ -249,8 +259,8 @@ export default function Projects({ t }) {
               <div
                 className={
                   project.featured
-                    ? 'md:col-span-5 md:border-r md:border-slate-800/80'
-                    : ''
+                    ? 'min-w-0 md:col-span-5 md:border-r md:border-slate-800/80'
+                    : 'min-w-0'
                 }
               >
                 <ProjectArtwork
@@ -260,7 +270,7 @@ export default function Projects({ t }) {
               </div>
 
               <div
-                className={`p-6 sm:p-7 flex-1 flex flex-col ${
+                className={`min-w-0 p-5 sm:p-7 flex-1 flex flex-col ${
                   project.featured ? 'md:col-span-7' : ''
                 }`}
               >
@@ -297,16 +307,16 @@ export default function Projects({ t }) {
                 <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3">
                   <button
                     type="button"
-                    onClick={() => setSelected(project)}
+                    onClick={() => setSelectedId(project.id)}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-700 dark:text-cyan-400 hover:text-cyan-500 transition-colors cursor-pointer"
                   >
                     <span>{projects.viewDetails}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </button>
 
-                  {project.repoUrl && (
+                  {safeRepoUrl && (
                     <a
-                      href={project.repoUrl}
+                      href={safeRepoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"
@@ -318,16 +328,17 @@ export default function Projects({ t }) {
                 </div>
               </div>
             </article>
-          ))}
+            )
+          })}
         </div>
 
         {/* GitHub Future Projects Banner */}
-        <div className="mt-8 p-6 sm:p-7 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-slate-800 dark:from-[#0e1629] dark:via-[#111930] dark:to-[#0f172a] border border-slate-700/80 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-          <div className="flex items-start gap-4">
+        <div className="mt-8 p-5 sm:p-7 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-slate-800 dark:from-[#0e1629] dark:via-[#111930] dark:to-[#0f172a] border border-slate-700/80 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div className="flex items-start gap-4 min-w-0">
             <div className="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h3 className="text-lg font-semibold text-white">
                 {projects.githubHintTitle}
               </h3>
@@ -336,43 +347,45 @@ export default function Projects({ t }) {
               </p>
             </div>
           </div>
-          <a
-            href={PROFILE.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition-colors shrink-0"
-          >
-            <Github className="w-4 h-4" />
-            <span>{projects.githubCta}</span>
-          </a>
+          {githubProfileUrl && (
+            <a
+              href={githubProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition-colors shrink-0"
+            >
+              <Github className="w-4 h-4" />
+              <span>{projects.githubCta}</span>
+            </a>
+          )}
         </div>
       </div>
 
       {/* Project Detail Modal */}
       {selected && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm"
-          onClick={() => setSelected(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto"
+          onClick={() => setSelectedId(null)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
         >
           <div
-            className="relative w-full max-w-xl rounded-2xl bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden"
+            className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-700 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <ProjectArtwork id={selected.id} />
 
             <button
               type="button"
-              onClick={() => setSelected(null)}
+              onClick={() => setSelectedId(null)}
               className="absolute top-3.5 right-3.5 w-8 h-8 rounded-lg bg-slate-950/80 text-slate-200 hover:text-white border border-slate-700 flex items-center justify-center cursor-pointer"
               aria-label={projects.closeModal}
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="p-6 sm:p-7">
+            <div className="p-5 sm:p-7">
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-cyan-600 dark:text-cyan-400">
                 <span>{selected.category}</span>
                 <span>•</span>
@@ -426,9 +439,9 @@ export default function Projects({ t }) {
                   ))}
                 </div>
                 <div className="flex items-center gap-2 ml-auto">
-                  {selected.repoUrl && (
+                  {getSafeExternalUrl(selected.repoUrl) && (
                     <a
-                      href={selected.repoUrl}
+                      href={getSafeExternalUrl(selected.repoUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition-colors"
@@ -439,7 +452,7 @@ export default function Projects({ t }) {
                   )}
                   <button
                     type="button"
-                    onClick={() => setSelected(null)}
+                    onClick={() => setSelectedId(null)}
                     className="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 dark:bg-slate-800 text-white hover:bg-slate-800 dark:hover:bg-slate-700 cursor-pointer"
                   >
                     {projects.closeModal}
