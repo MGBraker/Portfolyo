@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   Trophy,
   Gamepad2,
+  AudioLines,
   X,
   CheckCircle2,
   Github,
@@ -10,10 +11,91 @@ import {
 } from 'lucide-react'
 import { PROFILE } from '../data/portfolioData'
 
-function ProjectArtwork({ id }) {
+function ProjectArtwork({ id, className = 'h-48 sm:h-52' }) {
+  if (id === 'comolokko-ai') {
+    const bars = [26, 42, 64, 52, 78, 92, 68, 84, 96, 72, 58, 82, 60, 46, 38, 24]
+    return (
+      <div className={`relative w-full overflow-hidden bg-slate-950 ${className}`}>
+        <svg
+          viewBox="0 0 600 320"
+          className="w-full h-full object-cover"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="ca-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#042f2e" />
+              <stop offset="50%" stopColor="#0b1120" />
+              <stop offset="100%" stopColor="#2e1065" />
+            </linearGradient>
+            <radialGradient id="ca-orb" cx="50%" cy="45%" r="50%">
+              <stop offset="0%" stopColor="#5eead4" />
+              <stop offset="50%" stopColor="#06b6d4" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#6366f1" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="ca-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#2dd4bf" />
+              <stop offset="50%" stopColor="#22d3ee" />
+              <stop offset="100%" stopColor="#a78bfa" />
+            </linearGradient>
+          </defs>
+          <rect width="600" height="320" fill="url(#ca-bg)" />
+
+          {/* Ambient Orb Glow */}
+          <circle cx="300" cy="135" r="115" fill="url(#ca-orb)" opacity="0.32" />
+          <g transform="translate(300 135)" fill="none">
+            <circle r="76" stroke="#2dd4bf" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="5 7" />
+            <circle r="54" stroke="#22d3ee" strokeOpacity="0.45" strokeWidth="1.5" />
+            <circle r="36" fill="#0f172a" stroke="url(#ca-wave)" strokeWidth="2.5" />
+            <text
+              y="10"
+              textAnchor="middle"
+              fill="#5eead4"
+              fontFamily="Space Grotesk, sans-serif"
+              fontWeight="700"
+              fontSize="28"
+            >
+              ✦
+            </text>
+          </g>
+
+          {/* Acoustic Waveform Curve */}
+          <path
+            d="M 40 135 Q 110 85 180 135 T 300 135 T 420 135 T 560 135"
+            fill="none"
+            stroke="url(#ca-wave)"
+            strokeOpacity="0.45"
+            strokeWidth="2"
+          />
+
+          {/* 16-Band Voiceprint Spectrum */}
+          <g transform="translate(148 228)">
+            {bars.map((h, i) => (
+              <rect
+                key={i}
+                x={i * 19}
+                y={68 - h * 0.65}
+                width="10"
+                height={h * 0.65}
+                rx="4"
+                fill="url(#ca-wave)"
+                opacity={0.45 + (h / 100) * 0.5}
+              />
+            ))}
+          </g>
+        </svg>
+
+        <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-950/80 backdrop-blur border border-emerald-400/35 font-mono text-[11px] font-semibold text-emerald-300">
+          <AudioLines className="w-3.5 h-3.5" />
+          AI STUDIO • LIVE VOICE & MEDIA
+        </div>
+      </div>
+    )
+  }
+
   if (id === 'quantum-parkour') {
     return (
-      <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-950 border-b border-slate-800/80">
+      <div className={`relative w-full overflow-hidden bg-slate-950 border-b border-slate-800/80 ${className}`}>
         <svg
           viewBox="0 0 600 260"
           className="w-full h-full object-cover"
@@ -158,11 +240,30 @@ export default function Projects({ t }) {
           {projects.items.map((project) => (
             <article
               key={project.id}
-              className="group flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all hover:-translate-y-1 shadow-sm"
+              className={`group rounded-2xl overflow-hidden bg-white dark:bg-[#0d1322] border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all hover:-translate-y-1 shadow-sm ${
+                project.featured
+                  ? 'md:col-span-2 grid md:grid-cols-12'
+                  : 'flex flex-col'
+              }`}
             >
-              <ProjectArtwork id={project.id} />
+              <div
+                className={
+                  project.featured
+                    ? 'md:col-span-5 md:border-r md:border-slate-800/80'
+                    : ''
+                }
+              >
+                <ProjectArtwork
+                  id={project.id}
+                  className={project.featured ? 'h-56 md:h-full min-h-[240px]' : 'h-48 sm:h-52'}
+                />
+              </div>
 
-              <div className="p-6 sm:p-7 flex-1 flex flex-col">
+              <div
+                className={`p-6 sm:p-7 flex-1 flex flex-col ${
+                  project.featured ? 'md:col-span-7' : ''
+                }`}
+              >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs font-medium text-cyan-600 dark:text-cyan-400">
                     {project.category}
@@ -324,13 +425,26 @@ export default function Projects({ t }) {
                     </span>
                   ))}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setSelected(null)}
-                  className="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 dark:bg-slate-800 text-white hover:bg-slate-800 dark:hover:bg-slate-700 cursor-pointer"
-                >
-                  {projects.closeModal}
-                </button>
+                <div className="flex items-center gap-2 ml-auto">
+                  {selected.repoUrl && (
+                    <a
+                      href={selected.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition-colors"
+                    >
+                      <Github className="w-4 h-4" />
+                      <span>GitHub</span>
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setSelected(null)}
+                    className="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 dark:bg-slate-800 text-white hover:bg-slate-800 dark:hover:bg-slate-700 cursor-pointer"
+                  >
+                    {projects.closeModal}
+                  </button>
+                </div>
               </div>
             </div>
           </div>

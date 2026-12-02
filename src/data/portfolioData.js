@@ -43,17 +43,17 @@ export const CONTENT = {
       terminalData: {
         role: 'Bilgisayar Mühendisliği Öğrencisi',
         university: 'ÇOMÜ (2024 – Devam)',
-        focus: ['Unity Game Dev', 'UI Yönetimi', 'Yazılım Mühendisliği'],
+        focus: ['Unity Game Dev', 'AI & Python (Comolokko AI)', 'UI & Yazılım Müh.'],
         achievement: 'QJam 2026 — 4.lük (14 Proje)',
         status: 'Staj / Proje Bazlı Geliştirici',
         location: 'Çanakkale, TR',
       },
     },
     stats: [
+      { value: '3+', label: 'Öne Çıkan Proje & Derece' },
       { value: '4. / 14', label: 'QJam 2026 Derecesi' },
+      { value: 'Unity & AI', label: 'Oyun & Yapay Zekâ' },
       { value: '2024+', label: 'ÇOMÜ Bilgisayar Müh.' },
-      { value: 'Unity', label: 'Oyun & UI Geliştirme' },
-      { value: '2+', label: 'Sektörel Zirve & Etkinlik' },
     ],
     about: {
       eyebrow: '01 // HAKKIMDA',
@@ -149,6 +149,26 @@ export const CONTENT = {
         'Yeni yazılım ve oyun projelerimi düzenli olarak GitHub üzerinden paylaşmaya devam ediyorum.',
       githubCta: 'GitHub Profiline Git',
       items: [
+        {
+          id: 'comolokko-ai',
+          featured: true,
+          title: 'Comolokko AI',
+          category: 'Çok Modlu Yapay Zekâ Asistanı & Medya Stüdyosu',
+          role: 'Kurucu Geliştirici',
+          badge: 'Python • Streamlit • Gemini Live',
+          period: '2026 • Aktif Proje',
+          theme: 'emerald',
+          summary:
+            'Python ve Streamlit üzerine inşa edilmiş; gerçek zamanlı sesli/görüntülü sohbet, biyometrik ses izi tanıma, kalıcı kişisel hafıza ve çok katmanlı AI görsel, video ve müzik üretim stüdyosu sunan kapsamlı yapay zekâ platformu.',
+          highlights: [
+            'Gemini Live WebSocket ve güvenli Ephemeral Token mimarisiyle anlık sesli görüşme, canlı kamera/ekran yorumlama ve çok dilli sesli tercüman.',
+            '16-bant log-formant FFT ve F0 perde (pitch) analiziyle gerçek zamanlı biyometrik ses izi doğrulama ve yabancı konuşmacılara karşı gizlilik kalkanı.',
+            'Çok motorlu AI medya üretim hattı: metinden görsel, AI video (Veo / Wan / LTX-Video / sinematik MP4) ve AI müzik/synth stüdyosu.',
+            'Yerel Ollama (Qwen2.5) + bulut LLM desteği, kullanıcı kimlik yönetimi, kalıcı bulut hafıza senkronizasyonu ve Streamlit Cloud canlı dağıtımı.',
+          ],
+          tags: ['Python', 'Streamlit', 'Gemini Live API', 'Ollama', 'WebSocket', 'Audio DSP'],
+          repoUrl: 'https://github.com/MGBraker/comolokko-ai',
+        },
         {
           id: 'quantum-parkour',
           title: 'Quantum Parkour',
@@ -271,17 +291,17 @@ export const CONTENT = {
       terminalData: {
         role: 'Computer Engineering Student',
         university: 'ÇOMÜ (2024 – Present)',
-        focus: ['Unity Game Dev', 'UI Management', 'Software Engineering'],
+        focus: ['Unity Game Dev', 'AI & Python (Comolokko AI)', 'UI & Software Eng.'],
         achievement: 'QJam 2026 — 4th Place (of 14)',
         status: 'Intern / Project-Based Dev',
         location: 'Çanakkale, TR',
       },
     },
     stats: [
+      { value: '3+', label: 'Featured Projects & Awards' },
       { value: '4th / 14', label: 'QJam 2026 Ranking' },
+      { value: 'Unity & AI', label: 'Game Dev & AI Systems' },
       { value: '2024+', label: 'ÇOMÜ Computer Eng.' },
-      { value: 'Unity', label: 'Game & UI Development' },
-      { value: '2+', label: 'Tech Events & Summits' },
     ],
     about: {
       eyebrow: '01 // ABOUT ME',
@@ -377,6 +397,26 @@ export const CONTENT = {
         'I continuously share new software engineering and Unity game development projects on GitHub.',
       githubCta: 'Visit GitHub Profile',
       items: [
+        {
+          id: 'comolokko-ai',
+          featured: true,
+          title: 'Comolokko AI',
+          category: 'Multimodal AI Assistant & Media Studio',
+          role: 'Lead Developer',
+          badge: 'Python • Streamlit • Gemini Live',
+          period: '2026 • Active Project',
+          theme: 'emerald',
+          summary:
+            'A full-featured multimodal AI assistant built with Python and Streamlit, combining real-time voice/video conversation, biometric speaker verification, persistent cloud memory, and multi-engine AI image, video, and music studios.',
+          highlights: [
+            'Real-time voice, camera, and screen-sharing assistant powered by Gemini Live WebSocket with secure short-lived Ephemeral Tokens and live voice translation.',
+            'Browser & Python biometric voiceprint engine using 16-band log-formant FFT + F0 pitch matching to verify speakers in real time and protect private memory.',
+            'Multi-engine generative media pipeline supporting AI image synthesis, AI video generation (Veo / Wan / LTX-Video / cinematic MP4), and AI music/synth studio.',
+            'Hybrid local Ollama (Qwen2.5) + cloud LLM orchestration, user authentication, persistent cloud memory sync, and Streamlit Cloud deployment.',
+          ],
+          tags: ['Python', 'Streamlit', 'Gemini Live API', 'Ollama', 'WebSocket', 'Audio DSP'],
+          repoUrl: 'https://github.com/MGBraker/comolokko-ai',
+        },
         {
           id: 'quantum-parkour',
           title: 'Quantum Parkour',
