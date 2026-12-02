@@ -35,7 +35,7 @@ export const CONTENT = {
       role: 'Bilgisayar Mühendisliği Öğrencisi',
       headline: 'Oyun mekanikleri, akıcı arayüzler ve sağlam yazılım temelleri inşa ediyorum.',
       summary:
-        'Çanakkale Onsekiz Mart Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Unity ile oyun geliştirme, UI tasarımı ve yazılım mühendisliği alanlarında üretiyor; Ar-Ge ve yazılım odaklı ekiplerde değer katmayı hedefliyorum.',
+        'Çanakkale Onsekiz Mart Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Unity ile oyun geliştirme, UI tasarımı, yapay zekâ ve yazılım geliştirme alanlarında üretiyor; Ar-Ge ve yazılım odaklı ekiplerde değer katmayı hedefliyorum.',
       primaryCta: 'Projelerimi İncele',
       secondaryCta: 'İletişime Geç',
       scrollHint: 'Keşfetmek için kaydır',
@@ -43,7 +43,7 @@ export const CONTENT = {
       terminalData: {
         role: 'Bilgisayar Mühendisliği Öğrencisi',
         university: 'ÇOMÜ (2024 – Devam)',
-        focus: ['Unity Game Dev', 'AI & Python (Comolokko AI)', 'UI & Yazılım Müh.'],
+        focus: ['Unity Game Dev', 'AI & Python (Comolokko AI)', 'UI & Yazılım Geliştirme'],
         achievement: 'QJam 2026 — 4.lük (14 Proje)',
         status: 'Staj / Proje Bazlı Geliştirici',
         location: 'Çanakkale, TR',
@@ -59,7 +59,7 @@ export const CONTENT = {
       eyebrow: '01 // HAKKIMDA',
       title: 'Mühendislik disipliniyle interaktif deneyimler geliştiriyorum',
       paragraphs: [
-        'Çanakkale Onsekiz Mart Üniversitesi Mühendislik Fakültesi Bilgisayar Mühendisliği lisans öğrencisiyim. Oyun geliştirme, kullanıcı arayüzü (UI) tasarımı ve yazılım mühendisliği temelleri üzerine pratik projeler geliştiriyorum.',
+        'Çanakkale Onsekiz Mart Üniversitesi Mühendislik Fakültesi Bilgisayar Mühendisliği lisans öğrencisiyim. Oyun geliştirme, kullanıcı arayüzü (UI) tasarımı, yapay zekâ ve yazılım geliştirme üzerine pratik projeler geliştiriyorum.',
         'Teknopark ekosistemindeki Ar-Ge ve yazılım odaklı ekiplerde stajyer veya proje bazlı geliştirici olarak sorumluluk almak, yeni teknolojiler öğrenerek gerçek üretim süreçlerine katkı sağlamak istiyorum.',
       ],
       pillars: [
@@ -218,7 +218,7 @@ export const CONTENT = {
           school: 'Çanakkale Onsekiz Mart Üniversitesi (ÇOMÜ)',
           degree: 'Mühendislik Fakültesi — Bilgisayar Mühendisliği (Lisans)',
           period: '2024 – Devam Ediyor',
-          desc: 'Yazılım mühendisliği temelleri, algoritma geliştirme, oyun teknolojileri ve modern sistem mimarileri üzerine lisans eğitimi.',
+          desc: 'Bilgisayar mühendisliği temelleri, algoritma geliştirme, oyun teknolojileri ve modern sistem mimarileri üzerine lisans eğitimi.',
         },
       ],
       events: [
@@ -283,7 +283,7 @@ export const CONTENT = {
       role: 'Computer Engineering Student',
       headline: 'Building engaging game mechanics, clean interfaces, and solid software foundations.',
       summary:
-        'I am a Computer Engineering undergraduate at Çanakkale Onsekiz Mart University. I build projects in Unity game development, UI design, and software engineering, aiming to contribute to R&D and software teams.',
+        'I am a Computer Engineering undergraduate at Çanakkale Onsekiz Mart University. I build projects in Unity game development, UI design, AI, and software development, aiming to contribute to R&D and software teams.',
       primaryCta: 'Explore Projects',
       secondaryCta: 'Get in Touch',
       scrollHint: 'Scroll to explore',
@@ -291,7 +291,7 @@ export const CONTENT = {
       terminalData: {
         role: 'Computer Engineering Student',
         university: 'ÇOMÜ (2024 – Present)',
-        focus: ['Unity Game Dev', 'AI & Python (Comolokko AI)', 'UI & Software Eng.'],
+        focus: ['Unity Game Dev', 'AI & Python (Comolokko AI)', 'UI & Software Dev'],
         achievement: 'QJam 2026 — 4th Place (of 14)',
         status: 'Intern / Project-Based Dev',
         location: 'Çanakkale, TR',
@@ -307,7 +307,7 @@ export const CONTENT = {
       eyebrow: '01 // ABOUT ME',
       title: 'Crafting interactive experiences with engineering fundamentals',
       paragraphs: [
-        'I am an undergraduate Computer Engineering student at Çanakkale Onsekiz Mart University. I develop hands-on projects focused on game development, user interface (UI) design, and software engineering fundamentals.',
+        'I am an undergraduate Computer Engineering student at Çanakkale Onsekiz Mart University. I develop hands-on projects focused on game development, user interface (UI) design, AI, and software development.',
         'I am eager to take on responsibilities as an intern or project-based developer in R&D and software-driven teams within the Technopark ecosystem—learning new technologies while contributing directly to production workflows.',
       ],
       pillars: [
@@ -394,7 +394,7 @@ export const CONTENT = {
       periodLabel: 'Period / Award',
       githubHintTitle: 'More Projects Coming Soon',
       githubHintDesc:
-        'I continuously share new software engineering and Unity game development projects on GitHub.',
+        'I continuously share new software development, AI, and Unity game development projects on GitHub.',
       githubCta: 'Visit GitHub Profile',
       items: [
         {
@@ -465,7 +465,7 @@ export const CONTENT = {
           school: 'Çanakkale Onsekiz Mart University (ÇOMÜ)',
           degree: 'Faculty of Engineering — B.Sc. in Computer Engineering',
           period: '2024 – Present',
-          desc: 'Undergraduate studies focusing on software engineering fundamentals, algorithms, game development, and computer systems.',
+          desc: 'Undergraduate studies focusing on computer engineering fundamentals, algorithms, game development, and computer systems.',
         },
       ],
       events: [
